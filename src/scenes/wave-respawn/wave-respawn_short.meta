@@ -1,0 +1,78 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "initGraph",
+      "targetTime": 3.950776053215078
+    },
+    {
+      "name": "moveMaxRespawnTime",
+      "targetTime": 5.384215797828007
+    },
+    {
+      "name": "overtimeBefore",
+      "targetTime": 6.764985028597238
+    },
+    {
+      "name": "overtimeAfter",
+      "targetTime": 8.621493904336884
+    },
+    {
+      "name": "overtimeAfterFlashpoint",
+      "targetTime": 11.02593177415937
+    },
+    {
+      "name": "reset",
+      "targetTime": 12.19309153747298
+    },
+    {
+      "name": "engagementMovement",
+      "targetTime": 14.157721433772046
+    },
+    {
+      "name": "showWaveWindowTimer",
+      "targetTime": 15.577669686736726
+    },
+    {
+      "name": "waveStart",
+      "targetTime": 17.256355546101183
+    },
+    {
+      "name": "waveRespawn01",
+      "targetTime": 18.861414401989535
+    },
+    {
+      "name": "waveRespawn02",
+      "targetTime": 20.179382488927896
+    },
+    {
+      "name": "makeWaveSolo",
+      "targetTime": 22.276554921807655
+    },
+    {
+      "name": "soloWaveStart",
+      "targetTime": 23.167594619475725
+    },
+    {
+      "name": "soloWaveDuration",
+      "targetTime": 25.383846238185548
+    },
+    {
+      "name": "soloRespawnBoost",
+      "targetTime": 26.09338034835283
+    },
+    {
+      "name": "respawnBoostDuration",
+      "targetTime": 27.24114000303783
+    },
+    {
+      "name": "resumeSoloWave",
+      "targetTime": 27.452598175460572
+    },
+    {
+      "name": "outro",
+      "targetTime": 31.260800976216313
+    }
+  ],
+  "seed": 922092764
+}

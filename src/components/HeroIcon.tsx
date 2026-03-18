@@ -1,4 +1,4 @@
-import { Img, ImgProps, signal } from "@motion-canvas/2d";
+import { Img, ImgProps, NodeState, signal } from "@motion-canvas/2d";
 
 import Ana3DImage from "../../images/heroes/ana-3d.png";
 import AnaFlatImage from "../../images/heroes/ana-flat.png";
@@ -24,6 +24,8 @@ import Hanzo3DImage from "../../images/heroes/hanzo-3d.png";
 import HanzoFlatImage from "../../images/heroes/hanzo-flat.png";
 import Illari3DImage from "../../images/heroes/illari-3d.png";
 import IllariFlatImage from "../../images/heroes/illari-flat.png";
+import Juno3DImage from "../../images/heroes/juno-3d.png";
+import JunoFlatImage from "../../images/heroes/juno-flat.png";
 import JunkerQueen3DImage from "../../images/heroes/junker-queen-3d.png";
 import JunkerQueenFlatImage from "../../images/heroes/junker-queen-flat.png";
 import Junkrat3DImage from "../../images/heroes/junkrat-3d.png";
@@ -68,6 +70,8 @@ import Torbjorn3DImage from "../../images/heroes/torbjorn-3d.png";
 import TorbjornFlatImage from "../../images/heroes/torbjorn-flat.png";
 import Tracer3DImage from "../../images/heroes/tracer-3d.png";
 import TracerFlatImage from "../../images/heroes/tracer-flat.png";
+import Venture3DImage from "../../images/heroes/venture-3d.png";
+import VentureFlatImage from "../../images/heroes/venture-flat.png";
 import Widowmaker3DImage from "../../images/heroes/widowmaker-3d.png";
 import WidowmakerFlatImage from "../../images/heroes/widowmaker-flat.png";
 import Winston3DImage from "../../images/heroes/winston-3d.png";
@@ -92,6 +96,7 @@ export enum Hero {
   Genji = "genji",
   Hanzo = "hanzo",
   Illari = "illari",
+  Juno = "juno",
   JunkerQueen = "junker-queen",
   Junkrat = "junkrat",
   Kiriko = "kiriko",
@@ -114,6 +119,7 @@ export enum Hero {
   Symmetra = "symmetra",
   Torbjorn = "torbjorn",
   Tracer = "tracer",
+  Venture = "venture",
   Widowmaker = "widowmaker",
   Winston = "winston",
   WreckingBall = "wrecking-ball",
@@ -169,6 +175,10 @@ export const HeroImages = {
   illari: {
     flat: IllariFlatImage,
     threeD: Illari3DImage
+  },
+  juno: {
+    flat: JunoFlatImage,
+    threeD: Juno3DImage
   },
   "junker-queen": {
     flat: JunkerQueenFlatImage,
@@ -258,6 +268,10 @@ export const HeroImages = {
     flat: TracerFlatImage,
     threeD: Tracer3DImage
   },
+  venture: {
+    flat: VentureFlatImage,
+    threeD: Venture3DImage
+  },
   widowmaker: {
     flat: WidowmakerFlatImage,
     threeD: Widowmaker3DImage
@@ -287,11 +301,20 @@ export interface HeroIconProps extends ImgProps {
 }
 
 export class HeroIcon extends Img {
+  private initProps: HeroIconProps;
+
+  public clone(customProps: NodeState = {}): this {
+    return super.clone({
+      ...customProps,
+      ...this.initProps
+    });
+  }
 
   constructor(props: HeroIconProps) {
     super({
       src: HeroImages[props.hero][props.isFlat ? "flat" : "threeD"],
       width: props.size ?? 64, height: props.size ?? 64,
       ...props});
+    this.initProps = props;
   }
 }

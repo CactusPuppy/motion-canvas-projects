@@ -1,0 +1,18 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "unreadable-code",
+      "targetTime": 77.54769436304737
+    },
+    {
+      "name": "hide-code",
+      "targetTime": 79.93887070352818
+    },
+    {
+      "name": "close-box",
+      "targetTime": 82.76776660733985
+    }
+  ],
+  "seed": 663636422
+}

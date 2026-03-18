@@ -1,13 +1,14 @@
 import { Layout, Node } from "@motion-canvas/2d";
 import { Direction, Origin, Vector2, all, easeInCubic, easeOutCubic, useLogger } from "@motion-canvas/core";
 
-export function* slideFadeIn(object: Layout, duration = 0.75, direction = Direction.Bottom, initialDisplacement = 0.25, timingFunction = easeOutCubic) {
-  object.save();
-
-  object.position(object.position().add(object.size().getOriginOffset(direction).scale(initialDisplacement)));
+export function* slideFadeIn(object: Node, duration = 0.75, direction = Direction.Bottom, initialDisplacement = 25, finalOpacity = 1, timingFunction = easeOutCubic) {
+  object.position(object.position().add(new Vector2(2, 2).getOriginOffset(direction).scale(initialDisplacement)));
   object.opacity(0);
 
-  yield* object.restore(duration, timingFunction);
+  yield* all(
+    object.position(object.position().add(new Vector2(2, 2).getOriginOffset(direction).scale(-1 * initialDisplacement)), duration, timingFunction),
+    object.opacity(finalOpacity, duration, timingFunction)
+  );
 }
 
 export function* slideFadeOut(object: Layout, duration = 0.75, direction = Direction.Bottom, initialDisplacement = 0.25, timingFunction = easeInCubic) {

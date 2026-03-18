@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "overview",
+      "targetTime": 24.935936773593678
+    },
+    {
+      "name": "fade-out",
+      "targetTime": 35.20249796092696
+    }
+  ],
+  "seed": 2780265147
+}

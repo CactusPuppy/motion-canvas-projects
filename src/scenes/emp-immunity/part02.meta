@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "maximize-method-one",
+      "targetTime": 18.24797285607136
+    },
+    {
+      "name": "back-to-overview",
+      "targetTime": 36.35832182478757
+    },
+    {
+      "name": "maximize-method-two",
+      "targetTime": 38.36277745802469
+    },
+    {
+      "name": "back-to-overview-2",
+      "targetTime": 56.28781677864524
+    }
+  ],
+  "seed": 1169647977
+}
